@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Stackly</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.auth-container{
+    width:100%;
+    max-width:500px;
+}
+
+.auth-box{
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:120px;
+    height:auto;
+}
+
+h1{
+    color:#fff;
+    text-align:center;
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    color:#e2e8f0;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px 15px;
+    border:none;
+    border-radius:10px;
+    background:#334155;
+    color:#fff;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group input::placeholder{
+    color:#94a3b8;
+}
+
+/* Inline error styles */
+.error-msg {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Success notification message banner style */
+.success-banner {
+    background-color: #10b981;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.password-wrapper{
+    position:relative;
+}
+
+.toggle-password{
+    position:absolute;
+    top:50%;
+    right:15px;
+    transform:translateY(-50%);
+    cursor:pointer;
+    user-select:none;
+}
+
+.checkbox-group{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:20px 0;
+    color:#e2e8f0;
+    font-size:14px;
+}
+
+.checkbox-group input{
+    margin-top:3px;
+}
+
+.checkbox-group a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.checkbox-group a:hover{
+    text-decoration:underline;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+.auth-link{
+    text-align:center;
+    margin-top:20px;
+    color:#cbd5e1;
+}
+
+.auth-link a{
+    color:#38bdf8;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.auth-link a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:576px){
+    .auth-box{
+        padding:25px;
+    }
+    h1{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="back-home-container">
+    <a href="index.html" class="back-home-btn">
+        ← Go Back Home
+    </a>
+</div>
+<style>
+    .back-home-container{
+    position:absolute;
+    top:20px;
+    left:20px;
+    z-index:100;
+}
+
+.back-home-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    background:#1e293b;
+    color:#ffffff;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:30px;
+    font-size:14px;
+    font-weight:500;
+    transition:all 0.3s ease;
+}
+
+.back-home-btn:hover{
+    background:#38bdf8;
+    color:#0f172a;
+    border-color:#38bdf8;
+    transform:translateY(-2px);
+}
+</style>
+
+<div class="auth-container">
+
+    <div id="form-status"></div>
+
+    <div class="auth-box">
+
+        <div class="logo">
+            <img src="assets/logo.webp" alt="Stackly">
+        </div>
+
+        <h1>Create Account</h1>
+
+        <form onsubmit="return validateForm(event)">
+
+            <div class="input-group">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    pattern="[A-Za-z ]+"
+                    title="Only alphabets and spaces are allowed"
+                    required>
+                <span class="error-msg" id="fullname-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    required>
+                <span class="error-msg" id="email-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required>
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('password', this)">
+                        👁
+                    </span>
+                </div>
+                <span class="error-msg" id="password-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        required>
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('confirmPassword', this)">
+                        👁
+                    </span>
+                </div>
+                <span class="error-msg" id="confirmPassword-error"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="role">Select Role</label>
+                <select id="role" required style="width:100%;padding:14px 15px;border:none;border-radius:10px;background:#334155;color:#fff;outline:none;font-size:15px;">
+                    <option value="">Choose Role</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <span class="error-msg" id="role-error"></span>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">
+                    I agree to the
+                    <a href="#">Privacy Policy</a>
+                    and
+                    <a href="#">Terms & Conditions</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a href="index.html">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(id, icon){
+    const input = document.getElementById(id);
+
+    if(input.type === "password"){
+        input.type = "text";
+        icon.textContent = "🙈";
+    }else{
+        input.type = "password";
+        icon.textContent = "👁";
+    }
+}
+
+function validateForm(event) {
+    // Prevent actual form routing so script can cleanly validate 
+    event.preventDefault();
+
+    // Get input elements and values
+    const fullnameInput = document.getElementById("fullname");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const roleInput = document.getElementById("role");
+
+    const fullname = fullnameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+    const role = roleInput.value;
+
+    // Clear previous inline error text elements
+    document.getElementById("fullname-error").textContent = "";
+    document.getElementById("email-error").textContent = "";
+    document.getElementById("password-error").textContent = "";
+    document.getElementById("confirmPassword-error").textContent = "";
+    document.getElementById("role-error").textContent = "";
+    document.getElementById("form-status").innerHTML = "";
+
+    let isValid = true;
+    const nameRegex = /^[A-Za-z ]+$/;
+
+    // 1. Full Name check
+    if(!nameRegex.test(fullname)){
+        document.getElementById("fullname-error").textContent = "Full Name should contain only alphabets.";
+        isValid = false;
+    }
+
+    // 2. Email domain validation check (Strict Gmail matching)
+    if(!email.toLowerCase().endsWith("@gmail.com")){
+        document.getElementById("email-error").textContent = "Only Gmail addresses are allowed.";
+        isValid = false;
+    }
+
+    // 3. Password length check
+    if(password.length < 6){
+        document.getElementById("password-error").textContent = "Password must be at least 6 characters.";
+        isValid = false;
+    }
+
+    // 4. Confirm mismatch check
+    if(password !== confirmPassword){
+        document.getElementById("confirmPassword-error").textContent = "Passwords do not match.";
+        isValid = false;
+    }
+
+    // 5. Role check
+    if(!role){
+        document.getElementById("role-error").textContent = "Please select a role.";
+        isValid = false;
+    }
+
+    // Process submission if completely validated
+    if (isValid) {
+        // Save user to localStorage with role
+        let users = JSON.parse(localStorage.getItem("stacklyUsers")) || [];
+
+        const existingUser = users.find(u => u.email === email);
+        if(existingUser){
+            document.getElementById("email-error").textContent = "Email already registered.";
+            return false;
+        }
+
+        users.push({ name: fullname, email, password, role });
+        localStorage.setItem("stacklyUsers", JSON.stringify(users));
+
+        document.getElementById("form-status").innerHTML = `
+            <div class="success-banner">🎉 Account Created Successfully! Redirecting to login...</div>
+        `;
+
+        setTimeout(function(){ window.location.href = "login.html"; }, 1500);
+    }
+
+    return isValid;
+}
+
+
+
+</script>
+
+</body>
+</html>
